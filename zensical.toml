@@ -4,6 +4,7 @@ site_name = "RFHTTPX"
 site_description = "A Robot Framework library for HTTP and API testing, built on httpx2."
 copyright = "Copyright © 2026 RFHTTPX contributors"
 docs_dir = "docs"
+site_url = "https://7ranadheer.github.io/rf-httpx/"
 exclude_docs = "overrides/"
 site_dir = "site"
 extra_css = [

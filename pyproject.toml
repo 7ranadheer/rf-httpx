@@ -39,7 +39,7 @@ dependencies = [
 [project.urls]
 Source = "https://github.com/7ranadheer/rf-httpx"
 Issues = "https://github.com/7ranadheer/rf-httpx/issues"
-Documentation = "https://github.com/7ranadheer/rf-httpx#readme"  # replace with the docs site when it is published
+Documentation = "https://7ranadheer.github.io/rf-httpx/"
 Changelog = "https://github.com/7ranadheer/rf-httpx/blob/main/CHANGELOG.md"
 
 [dependency-groups]

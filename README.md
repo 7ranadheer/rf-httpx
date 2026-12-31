@@ -64,7 +64,7 @@ robot tests/
 
 Secrets are masked in logs, cURL commands, failure messages and HAR files. Pass `unmask_secrets=${TRUE}` to a keyword, or import the library with `Library    RFHTTPX    unmask_secrets=${TRUE}`, to see the real values while you debug.
 
-The full documentation is in [`docs/`](docs/index.md): a [guide](docs/guide/index.md) and a generated [keyword reference](docs/keywords.md). Libdoc works too: `python -m robot.libdoc RFHTTPX list`.
+The full documentation is at [7ranadheer.github.io/rf-httpx](https://7ranadheer.github.io/rf-httpx/) and in [`docs/`](docs/index.md): a [guide](docs/guide/index.md) and a generated [keyword reference](docs/keywords.md). Libdoc works too: `python -m robot.libdoc RFHTTPX list`.
 
 ## Using it with a coding assistant
 
