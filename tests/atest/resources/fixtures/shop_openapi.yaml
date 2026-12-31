@@ -1,0 +1,95 @@
+openapi: 3.0.3
+info:
+  title: Shop
+  version: "1.0"
+servers:
+  - url: /shop
+paths:
+  /items:
+    get:
+      operationId: listItems
+      tags: [items]
+      parameters:
+        - name: limit
+          in: query
+          schema: {type: integer, minimum: 1, maximum: 100}
+      responses:
+        "200":
+          description: All items
+          headers:
+            X-Total:
+              required: true
+              schema: {type: integer}
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: "#/components/schemas/Item"}
+    post:
+      operationId: addItem
+      tags: [items]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/NewItem"}
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Item"}
+  /items/{itemId}:
+    parameters:
+      - name: itemId
+        in: path
+        required: true
+        schema: {type: integer}
+    get:
+      operationId: getItem
+      tags: [items]
+      responses:
+        "200":
+          description: One item
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/Item"}
+        "404":
+          description: No such item
+          content:
+            application/problem+json:
+              schema: {$ref: "#/components/schemas/Problem"}
+  /drift:
+    get:
+      operationId: drifted
+      tags: [drift]
+      responses:
+        "200":
+          description: The server has drifted from this
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: "#/components/schemas/Item"}
+components:
+  schemas:
+    NewItem:
+      type: object
+      required: [name, price]
+      properties:
+        name: {type: string, minLength: 1}
+        price: {type: number, minimum: 0}
+    Item:
+      type: object
+      required: [id, name, price]
+      properties:
+        id: {type: integer}
+        name: {type: string}
+        price: {type: number}
+        note: {type: string, nullable: true}
+    Problem:
+      type: object
+      required: [title, status]
+      properties:
+        title: {type: string}
+        status: {type: integer}

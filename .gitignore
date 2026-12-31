@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+dist/
+site/
+results/
+output.xml
+log.html
+report.html
+har/
+.DS_Store
+.cache/
+.github/modernize/
+.coverage
+htmlcov/

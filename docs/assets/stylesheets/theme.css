@@ -1,0 +1,214 @@
+/* Documentation theme: warm paper, deep dark mode, one accent, always-dark code panels,
+   Plus Jakarta Sans type (fonts come from rf_branding), soft 10-14px rounded surfaces. The accent comes from brand.css (rf_branding),
+   so a brand change recolors the whole site. Loaded after studio.css and landing.css. */
+
+:root {
+  --md-text-font: var(--brand-font-ui); --md-code-font: var(--brand-font-mono);
+  --docs-blue: var(--brand-accent); --docs-blue-strong: var(--brand-strong); --brand-blue: var(--brand-accent);
+  --docs-paper: #f8f6f1; --docs-nav: #f8f6f1; --docs-finder: #f2efe7;
+  --docs-ink: #17221f; --docs-nav-ink: #17221f; --docs-muted: #5a6462; --docs-subtle: #807c6d;
+  --docs-border: #e4dfd3; --docs-input-border: #cfc9bb; --docs-hover: #f2efe7; --docs-scrollbar: #cfc9bb;
+  --docs-selected: color-mix(in srgb, var(--brand-accent) 10%, #fff);
+  --docs-accent-line: color-mix(in srgb, var(--brand-accent) 35%, #fff);
+  --docs-note: color-mix(in srgb, var(--brand-accent) 8%, #fff);
+  --docs-note-border: color-mix(in srgb, var(--brand-accent) 22%, #fff);
+  --docs-pill-surface: #fff; --docs-pill: #f2efe7; --docs-pill-border: #e4dfd3;
+  --docs-pill-hover: color-mix(in srgb, var(--brand-accent) 10%, #fff);
+  --docs-pill-active: var(--brand-accent); --docs-pill-active-text: #fff;
+  --docs-code: #12211e; --docs-radius: 10px;
+  --docs-title-size: clamp(2rem, 4vw, 2.2rem); --docs-title-weight: 700; --docs-title-tracking: -.025em; --docs-title-leading: 1.08;
+  --docs-body: .78rem; --docs-body-leading: 1.7;
+  --plate-bg: #fff; --plate-line: #e4dfd3; --code-ink: #e8f3f0; --code-line: #12211e; --code-chrome: rgba(255,255,255,.08);
+  --code-accent: #7fd0c5;
+}
+[data-md-color-scheme='slate'] {
+  --docs-paper: #0e1614; --docs-nav: #0e1614; --docs-finder: #152120;
+  --docs-ink: #eaf2ef; --docs-nav-ink: #eaf2ef; --docs-muted: #9db0ab; --docs-subtle: #8a9e98;
+  --docs-blue: var(--brand-accent-dark); --docs-blue-strong: color-mix(in srgb, var(--brand-accent-dark) 70%, #fff);
+  --docs-border: #263633; --docs-input-border: #3a4d47; --docs-hover: #1b2927; --docs-scrollbar: #3a4d47;
+  --docs-selected: color-mix(in srgb, var(--brand-accent-dark) 16%, #0e1614);
+  --docs-accent-line: color-mix(in srgb, var(--brand-accent-dark) 45%, #0e1614);
+  --docs-note: color-mix(in srgb, var(--brand-accent-dark) 12%, #0e1614);
+  --docs-note-border: color-mix(in srgb, var(--brand-accent-dark) 30%, #0e1614);
+  --docs-pill-surface: #152120; --docs-pill: #1b2927; --docs-pill-border: #263633;
+  --docs-pill-hover: color-mix(in srgb, var(--brand-accent-dark) 18%, #0e1614);
+  --docs-pill-active: var(--brand-accent-dark); --docs-pill-active-text: #06121f;
+  --docs-code: #0a1110;
+  --plate-bg: #152120; --plate-line: #263633; --code-line: #263633; --code-ink: #e8f3f0;
+}
+body, .md-typeset { font-feature-settings: normal; letter-spacing: 0; }
+.md-typeset code, .md-typeset kbd, .md-typeset pre { font-feature-settings: normal; }
+
+/* Header and tabs: flat, 1px rule, thin underline on hover. */
+.md-header { background: var(--docs-paper); color: var(--docs-ink); box-shadow: none; border-bottom: 1px solid var(--docs-border); }
+.md-header__title, .md-header__topic { font-weight: 700; }
+.md-tabs { background: var(--docs-paper); color: var(--docs-muted); border-bottom: 1px solid var(--docs-border); }
+.md-tabs__link { font-size: .7rem; font-weight: 500; opacity: 1; color: var(--docs-muted); transition: color .14s; }
+.md-tabs__link:hover, .md-tabs__item--active .md-tabs__link { color: var(--docs-ink); }
+.md-tabs__item--active { box-shadow: inset 0 -2px var(--docs-blue); }
+.md-search__button { background: var(--plate-bg); border-color: var(--plate-line); border-radius: 10px; }
+
+/* Sidebars: quiet links, an accent rule on the current page, a ruled "On this page". */
+.md-nav__link { transition: color .14s, background-color .14s; }
+.md-nav__link--active { box-shadow: none; border-radius: 8px; background: var(--docs-selected); color: var(--docs-blue); }
+.md-nav--secondary .md-nav__link--active, .md-nav--secondary .md-nav__link:hover { background: transparent; color: var(--docs-blue); }
+.md-nav--secondary { border-inline-start: 1px solid var(--docs-border); }
+.md-nav--secondary .md-nav__link--active { box-shadow: -1px 0 var(--docs-blue); }
+
+/* Prose. */
+.md-typeset h1 { font-weight: 700; letter-spacing: -.025em; margin-bottom: .5em; }
+.md-typeset h2 { font-weight: 600; letter-spacing: -.01em; margin-top: 2.1em; padding-top: 0; border: 0; }
+.md-typeset h3 { font-weight: 600; }
+.md-typeset p, .md-typeset li { color: color-mix(in srgb, var(--docs-ink) 82%, var(--docs-paper)); }
+.md-typeset a { transition: color .14s; }
+.md-typeset a:hover { color: var(--docs-blue-strong); }
+.md-typeset :not(pre) > code { background: var(--docs-finder); color: var(--docs-ink); border-radius: 5px; padding: .08em .35em; }
+.md-typeset hr { border-color: var(--docs-border); }
+.md-typeset .lead { color: var(--docs-muted); font-size: .95rem; }
+
+/* Code: always a dark panel with a hairline border, in both modes. */
+.md-typeset .highlight, .md-typeset .highlighttable, .md-typeset pre:not(.highlight pre) { border-radius: 12px; }
+.md-typeset .highlight { background: var(--docs-code); border: 1px solid var(--code-line); overflow: hidden; }
+.md-typeset .highlight pre, .md-typeset pre > code { background: var(--docs-code); color: var(--code-ink); font-size: .66rem; line-height: 1.65; }
+.md-typeset .highlight code { background: transparent; color: var(--code-ink); }
+.md-typeset .highlight .filename { background: transparent; color: var(--code-accent); border-bottom: 1px solid var(--code-chrome); font-family: var(--md-code-font); }
+.md-typeset .md-code__button { color: #9db6b0; }
+.md-typeset .md-code__button:hover { color: var(--code-accent); }
+.md-typeset .highlight :is(.c, .c1, .cm, .cs) { color: #8fa7a2; }
+.md-typeset .highlight :is(.k, .kd, .kn, .kw) { color: #7fd0c5; }
+.md-typeset .highlight :is(.s, .s1, .s2, .sb) { color: #e0d3a3; }
+.md-typeset .highlight :is(.nb, .nf, .nc) { color: #9ec9ff; }
+.md-typeset .highlight :is(.m, .mi, .mf, .o) { color: #ffb86b; }
+.md-typeset .highlight .gh, .md-typeset .highlight .gu { color: #ff9d93; }
+
+/* Tables: a rounded card, uppercase-free quiet header. */
+.md-typeset__table { display: block; width: 100%; }
+.md-typeset__table table:not([class]) { display: table; width: 100%; }
+.md-typeset table:not([class]) { background: var(--plate-bg); border: 1px solid var(--plate-line); border-radius: 14px; border-collapse: separate; border-spacing: 0; overflow: hidden; font-size: .68rem; box-shadow: none; }
+.md-typeset table:not([class]) th { background: var(--docs-finder); color: var(--docs-muted); font-size: .62rem; font-weight: 600; border-bottom: 1px solid var(--plate-line); }
+.md-typeset table:not([class]) td { border-top: 1px solid var(--plate-line); }
+.md-typeset table:not([class]) tbody tr:first-child td { border-top: 0; }
+.md-typeset table:not([class]) tr:hover td { background: color-mix(in srgb, var(--docs-blue) 4%, transparent); }
+
+/* Callouts: soft tinted panel, thin accent rail, no heavy title bar. */
+.md-typeset .admonition, .md-typeset details { border-radius: 12px; box-shadow: none; background: var(--plate-bg); }
+.md-typeset .admonition > .admonition-title, .md-typeset details > summary { background: transparent; font-weight: 600; }
+.md-typeset .admonition.note, .md-typeset .admonition.info { background: var(--docs-note); }
+
+/* Buttons and cards. */
+.md-typeset .md-button { border-radius: 10px; border: 1px solid var(--docs-input-border); color: var(--docs-ink); background: var(--plate-bg); font-weight: 600; transition: border-color .14s, background-color .14s, transform .14s; }
+.md-typeset .md-button:hover { border-color: var(--docs-blue); color: var(--docs-ink); background: var(--plate-bg); }
+.md-typeset .md-button--primary { background: var(--docs-blue); border-color: var(--docs-blue); color: var(--docs-pill-active-text); }
+.md-typeset .md-button--primary:hover { background: var(--docs-blue-strong); border-color: var(--docs-blue-strong); color: var(--docs-pill-active-text); }
+.md-typeset .grid.cards > :is(ul, ol) > li, .md-typeset .grid > .card { background: var(--plate-bg); border: 1px solid var(--plate-line); border-radius: 14px; transition: border-color .14s, transform .24s cubic-bezier(.2,.7,.2,1); }
+.md-typeset .grid.cards > :is(ul, ol) > li:hover { border-color: var(--docs-blue); transform: translateY(-2px); }
+.md-typeset .tabbed-set > .tabbed-labels { border-bottom: 1px solid var(--docs-border); }
+.md-typeset .tabbed-labels > label:hover { color: var(--docs-blue); }
+
+/* Footer. */
+.md-footer, .md-footer-meta { background: var(--docs-paper); color: var(--docs-muted); border-top: 1px solid var(--docs-border); }
+.md-footer__link, .md-footer-meta__inner a { color: var(--docs-muted); }
+.md-footer__title { color: var(--docs-ink); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* Code panels are dark in both modes, so their syntax colors are too. */
+.md-typeset .highlight { --docs-token-heading: #ff9d93; --docs-token-keyword: #7fd0c5; --docs-token-setting: #c9a6e9;
+  --docs-token-string: #e0d3a3; --docs-token-variable: #ffb86b; --docs-token-comment: #8fa7a2; --docs-token-punctuation: #a9b4ba; }
+.md-typeset .highlight pre, .md-typeset .highlight pre > code { border: 0; border-radius: 0; box-shadow: none; }
+
+/* Library landing pages: same palette, same surfaces. */
+.md-content.rf-landing { --landing-border: var(--docs-border); --landing-ink: var(--docs-ink); --landing-muted: var(--docs-muted);
+  --landing-accent: var(--docs-blue); background: var(--docs-paper); }
+.rf-landing :is(.landing-page, .landing-toolbar, .md-content__inner, .landing-secondary, .landing-card) { background: var(--plate-bg); }
+.rf-landing .landing-sidebar { background: transparent; }
+.rf-landing .landing-sidebar nav a:hover, .rf-landing .landing-sidebar-toggle:hover, .rf-landing .landing-secondary:hover { background: var(--docs-hover); }
+.rf-landing .landing-sidebar nav a[aria-current="page"] { background: var(--docs-selected); color: var(--docs-blue); }
+.rf-landing .landing-primary { background: var(--docs-blue); color: var(--docs-pill-active-text); border-radius: 10px; }
+.rf-landing .landing-primary:hover { background: var(--docs-blue-strong); }
+.rf-landing .landing-secondary { border-radius: 10px; }
+.rf-landing .landing-card { border-radius: 14px; }
+.rf-landing .landing-card:hover, .rf-landing .landing-card:focus-within { border-color: var(--docs-blue); background: var(--plate-bg); }
+.rf-landing .landing-preview { background: var(--docs-note); border-color: var(--docs-note-border); border-inline-start-color: var(--docs-blue); }
+.rf-landing .landing-repository { color: var(--docs-muted); }
+.rf-landing h1 em, .md-typeset h1 em { color: var(--docs-blue); font-style: normal; }
+
+/* The modern variant underlines prose links; keep them plain, with an underline on hover. */
+.md-typeset a:not(.md-button, .headerlink) { text-decoration: none; }
+.md-typeset a:not(.md-button, .headerlink):hover { text-decoration: underline; text-underline-offset: 3px; }
+.md-nav--secondary .md-nav__title { background: transparent; box-shadow: none; }
+
+/* The code panel is dark in both modes: give every token class a light-on-dark color
+   (names and punctuation otherwise inherit the page's dark text and vanish). */
+.md-typeset .highlight {
+  --md-code-fg-color: var(--code-ink); --md-code-bg-color: var(--docs-code);
+  --md-code-hl-name-color: var(--code-ink); --md-code-hl-punctuation-color: #a9b4ba;
+  --md-code-hl-operator-color: #ffb86b; --md-code-hl-keyword-color: #7fd0c5;
+  --md-code-hl-string-color: #e0d3a3; --md-code-hl-number-color: #ffb86b;
+  --md-code-hl-constant-color: #c9a6e9; --md-code-hl-function-color: #9ec9ff;
+  --md-code-hl-special-color: #ff9d93; --md-code-hl-generic-color: var(--code-ink);
+  --md-code-hl-variable-color: #ffb86b; --md-code-hl-comment-color: #8fa7a2;
+}
+
+/* Tables: blue-tinted header with an accent rule, tinted first column, soft row stripes. */
+.md-typeset table:not([class]) th { background: linear-gradient(180deg, color-mix(in srgb, var(--docs-blue) 14%, var(--plate-bg)), color-mix(in srgb, var(--docs-blue) 7%, var(--plate-bg))); color: var(--docs-blue); letter-spacing: .04em; border-bottom: 2px solid color-mix(in srgb, var(--docs-blue) 45%, transparent); }
+.md-typeset table:not([class]) td:first-child { background: color-mix(in srgb, var(--docs-blue) 5%, transparent); border-right: 1px solid var(--plate-line); box-shadow: inset 3px 0 0 color-mix(in srgb, var(--docs-blue) 55%, transparent); }
+.md-typeset table:not([class]) tbody tr:nth-child(even) td:not(:first-child) { background: color-mix(in srgb, var(--docs-blue) 2.5%, transparent); }
+.md-typeset table:not([class]) tbody tr:hover td { background: color-mix(in srgb, var(--docs-blue) 9%, transparent); }
+.md-typeset table:not([class]) td code { background: color-mix(in srgb, var(--docs-blue) 8%, var(--plate-bg)); color: var(--docs-blue); border-radius: 6px; }
+/* Table header: solid brand blue with bold white labels. */
+.md-typeset table:not([class]) thead th { background: var(--brand-strong, #00549A); color: #fff; font-weight: 800; font-size: .64rem; letter-spacing: .06em; border-bottom: 0; }
+/* Table colour pass: one gradient across the header, stronger first column and stripes, blue-tinted frame. */
+.md-typeset table:not([class]) { border-color: color-mix(in srgb, var(--docs-blue) 28%, var(--plate-line)); box-shadow: 0 2px 10px color-mix(in srgb, var(--docs-blue) 10%, transparent); }
+.md-typeset table:not([class]) thead { background: linear-gradient(90deg, var(--brand-navy, #003778), var(--brand-strong, #00549A) 55%, var(--brand-accent, #0070CE)); }
+.md-typeset table:not([class]) thead th { background: transparent; text-shadow: 0 1px 0 rgba(0, 0, 0, .15); }
+.md-typeset table:not([class]) td:first-child { background: color-mix(in srgb, var(--docs-blue) 11%, transparent); box-shadow: inset 4px 0 0 var(--brand-accent, #0070CE); color: var(--brand-navy, #003778); }
+.md-typeset table:not([class]) tbody tr:nth-child(even) td:not(:first-child) { background: color-mix(in srgb, var(--docs-blue) 5.5%, transparent); }
+.md-typeset table:not([class]) tbody tr:hover td { background: color-mix(in srgb, var(--docs-blue) 14%, transparent); }
+[data-md-color-scheme="slate"] .md-typeset table:not([class]) td:first-child { color: #cfe3fb; }
+/* Install table: each option is a small heading with its command in a dark terminal block. */
+.md-typeset table:not([class]) .opt { display: block; margin: 0 0 10px; }
+.md-typeset table:not([class]) .opt:last-child { margin-bottom: 0; }
+.md-typeset table:not([class]) .alert { display: block; margin-top: 8px; color: var(--docs-error-accent); font-weight: 700; }
+.md-typeset table:not([class]) .opt b { display: block; margin: 0 0 4px; color: var(--docs-blue); font-size: .62rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
+.md-typeset table:not([class]) td code.blk { display: block; padding: 8px 12px; border: 0; border-radius: 8px; background: #14202F; color: #5EEAD4; font-size: .64rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
+.md-typeset table:not([class]):has(.opt) th:nth-child(2), .md-typeset table:not([class]):has(.opt) td:nth-child(2) { width: 52%; }
+.md-typeset table:not([class]):has(.opt) td:nth-child(1) { width: 11%; }
+.md-typeset table:not([class]) td code.blk { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .6rem; }
+
+/* Diagrams on regular pages (Material draws them with these variables). */
+:root, [data-md-color-scheme] {
+  --md-mermaid-font-family: var(--brand-font-ui, 'Plus Jakarta Sans'), system-ui, sans-serif;
+  --md-mermaid-node-bg-color: color-mix(in srgb, var(--docs-blue) 11%, var(--plate-bg, #fff));
+  --md-mermaid-node-fg-color: var(--docs-blue);
+  --md-mermaid-edge-color: var(--docs-blue-strong, var(--docs-blue));
+  --md-mermaid-label-bg-color: var(--plate-bg, #fff);
+  --md-mermaid-label-fg-color: var(--docs-ink, currentColor);
+}
+
+/* Command reference: one expandable row per rf command, coloured like the command explorer. */
+.md-typeset details.cmd { --c: #64748b; margin: 8px 0; padding: 0; border: 1px solid var(--docs-border, #e3e8f1); border-left: 4px solid var(--c); border-radius: 12px; background: var(--plate-bg, #fff); overflow: hidden; }
+.md-typeset details.cmd[open] { border-color: var(--c); box-shadow: 0 8px 24px -16px color-mix(in srgb, var(--c) 60%, transparent); }
+.md-typeset details.cmd > summary { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 9px 40px 9px 12px; cursor: pointer; font-weight: 400; background: transparent; }
+.md-typeset details.cmd > summary:hover, .md-typeset details.cmd[open] > summary { background: color-mix(in srgb, var(--c) 8%, transparent); }
+.md-typeset details.cmd > summary::before, .md-typeset details.cmd > summary::after { display: none; }
+.md-typeset details.cmd > summary::marker { content: ""; }
+.md-typeset details.cmd .cmd-ico { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 9px; background: color-mix(in srgb, var(--c) 15%, transparent); color: var(--c); font-size: .8rem; }
+.md-typeset details.cmd > summary code { flex: none; padding: 0; border: 0; background: transparent; color: var(--c); font-size: .72rem; font-weight: 700; }
+.md-typeset details.cmd .cmd-what { flex: 1 1 260px; min-width: 0; font-size: .74rem; }
+.md-typeset details.cmd .cmd-needs { flex: none; margin-right: 26px; padding: 1px 9px; border: 1px solid color-mix(in srgb, var(--c) 35%, transparent); border-radius: 99px; background: color-mix(in srgb, var(--c) 9%, transparent); color: var(--c); font-size: .62rem; font-weight: 700; }
+.md-typeset details.cmd > summary::after { content: ""; display: block; position: absolute; right: 14px; top: 50%; width: 8px; height: 8px; border: solid var(--c); border-width: 0 2px 2px 0; transform: translateY(-70%) rotate(45deg); transition: transform .15s; -webkit-mask: none; mask: none; background: none; }
+.md-typeset details.cmd[open] > summary::after { transform: translateY(-30%) rotate(-135deg); }
+.md-typeset details.cmd > :not(summary) { margin-left: 16px; margin-right: 16px; }
+.md-typeset details.cmd > .cmd-k:first-of-type { margin-top: 12px; }
+.md-typeset details.cmd > :last-child { margin-bottom: 14px; }
+.md-typeset .cmd-k { margin: 14px 0 4px; color: var(--c); font-size: .6rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.md-typeset details.cmd table:not([class]) th { background: color-mix(in srgb, var(--c) 9%, transparent); color: var(--c); }
+.md-typeset details.cmd table:not([class]) td:first-child code { color: var(--c); }
+.md-typeset details.cmd .cmd-h { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; overflow: hidden; clip: rect(0 0 0 0); border: 0; }
+/* Align the command rows like a table: icon, command, description, needs, arrow. */
+.md-typeset .cmd-head, .md-typeset details.cmd > summary { display: grid; grid-template-columns: 28px 175px minmax(0, 1fr) 150px 14px; align-items: center; gap: 4px 12px; }
+.md-typeset .cmd-head { margin: 12px 0 4px; padding: 0 40px 0 16px; color: var(--docs-muted, #64748b); font-size: .58rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.md-typeset details.cmd .cmd-needs { justify-self: end; margin-right: 0; text-align: center; white-space: normal; border-radius: 12px; line-height: 1.3; }
+.md-typeset details.cmd > summary code { white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 760px) { .md-typeset .cmd-head { display: none; } .md-typeset details.cmd > summary { grid-template-columns: 28px minmax(0, 1fr) 14px; } .md-typeset details.cmd .cmd-what, .md-typeset details.cmd .cmd-needs { grid-column: 2; justify-self: start; } }

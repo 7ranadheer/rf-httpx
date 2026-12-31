@@ -1,0 +1,86 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rf-httpx"
+dynamic = ["version"]
+description = "Robot Framework library for HTTP and API testing, built on httpx2, with HAR evidence and secret masking"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Ranadheer", email = "ranadheer@duck.com" }]
+requires-python = ">=3.11"
+keywords = ["robotframework", "http", "api", "rest", "testing", "har"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "License :: OSI Approved :: Apache Software License",
+    "Framework :: Robot Framework :: Library",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = [
+    "robotframework>=7.0",
+    "httpx2>=2.18.4,<3",
+    "jmespath>=1.0",
+    "jsonschema>=4.20",
+    "xmltodict>=0.13",
+    "pyyaml>=6",
+    "robotframework-assertion-engine>=5",
+]
+
+[project.urls]
+Source = "https://github.com/7ranadheer/rf-httpx"
+Issues = "https://github.com/7ranadheer/rf-httpx/issues"
+Documentation = "https://github.com/7ranadheer/rf-httpx#readme"  # replace with the docs site when it is published
+Changelog = "https://github.com/7ranadheer/rf-httpx/blob/main/CHANGELOG.md"
+
+[dependency-groups]
+dev = [
+    "certifi",
+    "pytest>=8",
+    "pytest-cov>=5",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.8",
+]
+docs = ["zensical"]
+
+[tool.hatch.version]
+path = "src/rf_httpx/_version.py"
+pattern = 'VERSION = "(?P<version>[^"]+)"'
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rf_httpx", "src/RFHTTPX"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "docs", "scripts", "README.md", "CHANGELOG.md", "CONTRIBUTING.md", "NOTICE", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests/unit"]
+asyncio_mode = "auto"
+
+[tool.coverage.run]
+source = ["rf_httpx"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 95
+show_missing = true
+skip_covered = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]

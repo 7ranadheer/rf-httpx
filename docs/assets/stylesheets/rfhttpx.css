@@ -1,0 +1,5 @@
+/* Site-specific fixes loaded after the shared theme. */
+.md-typeset .rf-landing .landing-primary,
+.rf-landing .md-typeset a.landing-primary:not(.md-button, .headerlink) {
+  color: var(--docs-pill-active-text);
+}

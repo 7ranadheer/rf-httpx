@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+{% block extrahead %}
+  {{ super() }}
+  {% if page.meta and (page.meta.handbook_redirect | default(false)) %}
+    <meta http-equiv="refresh" content="0; url={{ page.meta.handbook_redirect | url | e }}">
+    <meta name="robots" content="noindex">
+    {% if page.meta.handbook_redirect_library | default(false) %}
+      {# An old per-library link may carry a fragment (#keyword-… or a section); keep it in the new address. #}
+      <script>
+        (function () {
+          var target = {{ (page.meta.handbook_redirect | url) | tojson }};
+          var old = location.hash.slice(1);
+          if (old) location.replace(target.split('#')[0] + '#' + {{ page.meta.handbook_redirect_library | tojson }} + '/' + old);
+        })();
+      </script>
+    {% endif %}
+  {% endif %}
+  {% if page.meta and (page.meta.library_reference | default(false)) %}<meta name="docs-site-root" content="{{ '' | url }}">{% endif %}
+  {% if config.extra and config.extra.prerelease %}
+    <meta name="rf-prerelease" content="{{ config.site_name }} {{ config.extra.prerelease }}">
+    <meta name="rf-site-root" content="{{ '' | url }}">
+    <meta name="rf-prerelease-feedback" content="{{ config.extra.prerelease_feedback | default('') }}">
+    {% if config.extra.current_docs_url %}<meta name="rf-current-docs-url" content="{{ config.extra.current_docs_url }}">{% endif %}
+  {% endif %}
+  <meta name="docs-version" content="">
+  <meta name="docs-releases-url" content="{{ 'changelog/' | url }}">
+{% endblock %}
+
+{# Section icon tiles: the key comes from the section's first page, so brand renames never move an icon. #}
+{% macro first_url(item) %}{% if item.children %}{{ first_url(item.children[0]) }}{% else %}{{ item.url }}{% endif %}{% endmacro %}
+{% macro tile(item) %}
+  {% set path = first_url(item) | trim %}
+  {% set key = 'start' if 'get-started' in path else 'rf' if 'guide' in path else 'libs' if 'keywords' in path else 'releases' if 'changelog' in path else 'rf' if 'robot-framework' in path else 'libs' if 'libraries' in path
+     else 'studio' if '/studio' in path else 'cli' if '/cli/' in path else 'reports' if ('results' in path or 'publishing' in path)
+     else 'tech' if 'technical-overview' in path else 'gitlab' if 'gitlab' in path else 'dev' if 'developers' in path else 'releases' if 'releases' in path else 'page' %}
+  <span class="nav-tile" data-section="{{ key }}" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    {% if key == 'start' %}<path d="M5 12l5 5L20 7"/>
+    {% elif key == 'rf' %}<path d="M4 6h16M4 12h10M4 18h13"/>
+    {% elif key == 'libs' %}<path d="M4 4v16M9 4v16M14 6l5 14"/>
+    {% elif key == 'studio' %}<path d="M7 3h7l5 5v13H7zM14 3v5h5M10 14l2 2 3-4"/>
+    {% elif key == 'cli' %}<path d="M5 7l5 5-5 5M12 18h7"/>
+    {% elif key == 'reports' %}<path d="M5 20V10M12 20V4M19 20v-7"/>
+    {% elif key == 'gitlab' %}<circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="9" r="2.2"/><circle cx="6" cy="18" r="2.2"/><path d="M6 8v8M16 9.5C10 10 8 12 7 16"/>
+    {% elif key == 'tech' %}<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/>
+    {% elif key == 'dev' %}<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 5l-2 14"/>
+    {% elif key == 'releases' %}<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>
+    {% else %}<path d="M7 3h10v18H7z"/>{% endif %}
+  </svg></span>
+{% endmacro %}
+{% macro handbook_items(items, top=false) %}
+  <ul>
+    {% for item in items %}
+      <li>
+        {% if item.children %}
+          <details{% if item.active %} open{% endif %}>
+            <summary>{% if top %}{{ tile(item) }}{% endif %}<span class="nav-label">{{ item.title }}</span></summary>
+            {{ handbook_items(item.children) }}
+          </details>
+        {% else %}
+          <a href="{{ item.url | url }}"{% if item.active %} aria-current="page"{% endif %}>{% if top %}{{ tile(item) }}{% endif %}<span class="nav-label">{{ item.title }}</span></a>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% endmacro %}
+{% block tabs %}{% endblock %}
+{% block header %}
+  {# Zensical uses the header element to calculate scroll offsets. #}
+  <div data-md-component="header" hidden></div>
+{% endblock %}
+{% block site_nav %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block container %}
+  {% if page.meta and (page.meta.handbook_redirect | default(false)) %}
+    <p id="__skip" tabindex="-1"><a href="{{ page.meta.handbook_redirect | url | e }}">{{ page.meta.handbook_redirect_title | default('Get Started') | e }}</a></p>
+  {% else %}
+  {% set guide = not (page.meta and (page.meta.homepage_view | default(false))) %}
+  {% set headings = page.toc %}
+  {% set first = headings | first %}
+  {% if first and first.level == 1 %}{% set headings = first.children %}{% endif %}
+  {# The library reference is a full-bleed application page: its own Documentation list replaces the outline. #}
+  {% set reference = page.meta and (page.meta.library_reference | default(false)) %}
+  {% set wide = page.meta and (page.meta.wide | default(false)) %}
+  {% set outline = guide and headings and not reference and not wide %}
+  <div class="md-content rf-landing{% if guide %} landing-guide{% endif %}{% if outline %} landing-has-outline{% endif %}{% if reference %} library-reference-page{% endif %}{% if wide %} landing-wide{% endif %}" data-md-component="content">
+    <div class="landing-shell">
+      <aside class="landing-sidebar" id="landing-navigation">
+        <a class="landing-sidebar-wordmark" href="{{ '' | url }}">
+          <img src="{{ config.theme.logo | url }}" alt="" width="26" height="26">
+          <span class="wm"><span class="wm-name">{{ config.site_name }}</span><span class="wm-tag">HTTP and API testing</span></span>
+        </a>
+        <div class="landing-search">
+          {% include "partials/search.html" %}
+        </div>
+        <nav aria-label="Handbook navigation">
+          {{ handbook_items(nav.items, true) }}
+        </nav>
+      </aside>
+      <div class="landing-page">
+        <div class="landing-toolbar">
+          <button class="landing-sidebar-toggle" type="button" aria-controls="landing-navigation"
+                  aria-expanded="true" aria-label="Hide navigation" title="Hide navigation" hidden>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                 stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2"/>
+              <path d="M9 5v14"/>
+              <path class="landing-sidebar-caret" d="m16 9-3 3 3 3"/>
+            </svg>
+          </button>
+          {% if page.ancestors %}
+            <nav class="landing-crumbs" aria-label="Breadcrumb">
+              <ol>
+                {% for item in page.ancestors | reverse %}
+                  <li>{% if item.url %}<a href="{{ item.url | url }}">{{ item.title }}</a>{% else %}<span>{{ item.title }}</span>{% endif %}</li>
+                {% endfor %}
+                <li aria-current="page"><span>{{ page.title }}</span></li>
+              </ol>
+            </nav>
+          {% endif %}
+          <div class="landing-toolbar-actions">
+            {% if config.theme.palette and config.theme.palette is not mapping %}
+              {% include "partials/palette.html" %}
+            {% endif %}
+            {% if config.repo_url %}
+              <a class="landing-repository" href="{{ config.repo_url | e }}" aria-label="GitHub repository" title="GitHub repository">
+                {% include ".icons/simple/github.svg" %}
+              </a>
+            {% endif %}
+          </div>
+          {% if config.theme.palette and config.theme.palette is not mapping %}
+            {% include "partials/javascripts/palette.html" %}
+          {% endif %}
+        </div>
+        <div class="landing-reading">
+          <article class="md-content__inner md-typeset">
+            <a id="__skip" tabindex="-1"></a>
+            {% include "partials/content.html" %}
+          </article>
+          {% if outline %}
+            <div class="landing-outline-pane">
+              <div class="landing-outline-resize" role="separator" tabindex="0" hidden
+                   aria-label="Resize page outline" aria-orientation="vertical"
+                   aria-controls="page-outline" title="Drag to resize, or use the arrow keys"></div>
+              <aside class="landing-outline" id="page-outline">
+                {% include "partials/toc.html" %}
+              </aside>
+            </div>
+          {% endif %}
+        </div>
+        {% if guide %}
+          <footer class="landing-guide-footer">{{ config.copyright }}</footer>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% endif %}
+{% endblock %}
+
+{# Take Mermaid blocks out of the theme's own loader before it runs; diagrams.js draws them with the product look. #}
+{% block scripts %}
+  <script>document.querySelectorAll("article pre.mermaid").forEach(function (p) { if (!p.closest(".lr")) p.classList.replace("mermaid", "rf-mermaid"); });</script>
+  {{ super() }}
+{% endblock %}

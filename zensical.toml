@@ -1,0 +1,74 @@
+# Documentation site for RFHTTPX. Build with `zensical build`, preview with `zensical serve`.
+[project]
+site_name = "RFHTTPX"
+site_description = "A Robot Framework library for HTTP and API testing, built on httpx2."
+copyright = "Copyright © 2026 RFHTTPX contributors"
+docs_dir = "docs"
+exclude_docs = "overrides/"
+site_dir = "site"
+extra_css = [
+  "assets/stylesheets/brand.css",
+  "assets/stylesheets/studio.css",
+  "assets/stylesheets/landing.css",
+  "assets/stylesheets/theme.css",
+  "assets/stylesheets/look.css",
+  "assets/stylesheets/rfhttpx.css",
+]
+extra_javascript = [
+  "assets/javascripts/diagrams.js",
+  "assets/javascripts/guides.js",
+  "assets/javascripts/code-highlight.js",
+  "assets/javascripts/robot-highlight.js",
+]
+repo_url = "https://github.com/7ranadheer/rf-httpx"
+repo_name = "rf-httpx"
+nav = [
+  { "Get started" = "get-started.md" },
+  { "Guide" = [
+    { "Overview" = "guide/index.md" },
+    { "Requests" = "guide/requests.md" },
+    { "Responses and assertions" = "guide/responses.md" },
+    { "Authentication and secrets" = "guide/authentication.md" },
+    { "Test workflows" = "guide/workflows.md" },
+    { "Debugging and evidence" = "guide/debugging.md" },
+    { "Task index" = "guide/tasks.md" },
+  ] },
+  { "Keywords" = "keywords.md" },
+  { "Changelog" = "changelog.md" },
+]
+
+[project.theme]
+variant = "modern"
+custom_dir = "docs/overrides"
+font = false
+logo = "assets/brand/rfhttpx-mark.svg"
+favicon = "assets/brand/rfhttpx-mark.svg"
+features = ["navigation.top", "toc.follow", "search.highlight", "content.code.copy"]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "custom"
+accent = "custom"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "custom"
+accent = "custom"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to light mode"
+
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+md_in_html = {}
+"pymdownx.details" = {}
+"pymdownx.keys" = {}
+"pymdownx.mark" = {}
+"pymdownx.superfences" = { custom_fences = [{ name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" }] }
+"pymdownx.highlight" = { anchor_linenums = true, pygments_lang_class = true }
+"pymdownx.tabbed" = { alternate_style = true }
+toc = { permalink = true }
