@@ -4,7 +4,9 @@ A [Robot Framework](https://robotframework.org) library for **HTTP and API testi
 
 One keyword per HTTP verb, named clients, readable assertions, retries and polling, OAuth2 and other authentication, and opt-in [HAR](https://en.wikipedia.org/wiki/HAR_(file_format)) recordings in which credentials are masked. 59 keywords.
 
-> **Status: 0.1.0**, the first standalone release. Source and issues: [github.com/7ranadheer/rf-httpx](https://github.com/7ranadheer/rf-httpx).
+> **Status: 0.1.0**, the first standalone release.
+>
+> **Documentation:** [7ranadheer.github.io/rf-httpx](https://7ranadheer.github.io/rf-httpx/) · **Source and issues:** [github.com/7ranadheer/rf-httpx](https://github.com/7ranadheer/rf-httpx)
 
 ## Built on httpx2
 
